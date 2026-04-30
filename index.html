@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DJINN · PRISM — Gesture DJ v3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-0: #0a0418;
+    --bg-1: #1a0830;
+    --ink: #f0eaff;
+    --ink-dim: rgba(240, 234, 255, 0.55);
+    --ink-faint: rgba(240, 234, 255, 0.18);
+
+    /* Prism palette — 5 saturated hues */
+    --magenta: #ff3fa8;     /* deck A */
+    --cyan: #2ce8ff;        /* deck B */
+    --orange: #ff8a3d;      /* drop / energy */
+    --lime: #b8ff3f;        /* loop / sensor */
+    --lilac: #c98bff;       /* filter low-pass */
+    --rose: #ff6b9d;        /* filter high-pass */
+
+    --primary: var(--magenta);
+    --accent: var(--cyan);
+    --warn: var(--orange);
+
+    --primary-glow: rgba(255, 63, 168, 0.6);
+    --accent-glow: rgba(44, 232, 255, 0.6);
+    --orange-glow: rgba(255, 138, 61, 0.7);
+    --lime-glow: rgba(184, 255, 63, 0.6);
+
+    --hair: rgba(201, 139, 255, 0.18);
+    --hair-bright: rgba(201, 139, 255, 0.45);
+
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --display: 'Space Grotesk', system-ui, sans-serif;
+    --serif: 'Cormorant Garamond', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; color: var(--ink); font-family: var(--mono); }
+  body { display: flex; align-items: center; justify-content: center; background: #000; }
+  #stage {
+    width: 1920px; height: 1080px;
+    position: relative;
+    transform-origin: center center;
+    flex-shrink: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 25% 20%, rgba(255, 63, 168, 0.18) 0%, transparent 45%),
+      radial-gradient(ellipse at 75% 30%, rgba(44, 232, 255, 0.15) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 90%, rgba(255, 138, 61, 0.18) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, #1a0830 0%, #0a0418 50%, #02010a 100%);
+  }
+  #stage::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 70;
+    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,0.1) 2px, rgba(0,0,0,0.1) 3px);
+    mix-blend-mode: multiply; opacity: 0.4;
+  }
+  #stage::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 71;
+    background: radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0,0,0,0.55) 100%);
+  }
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  .label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-dim); font-weight: 500; }
+
+  @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="root"></div>
+</div>
+<script>
+  function fitStage() {
+    const stage = document.getElementById('stage');
+    if (!stage) return;
+    const sx = window.innerWidth / 1920;
+    const sy = window.innerHeight / 1080;
+    stage.style.transform = `scale(${Math.min(sx, sy)})`;
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
+</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="prism-app.jsx"></script>
+</body>
+</html>
